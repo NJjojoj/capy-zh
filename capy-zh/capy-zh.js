@@ -1,4 +1,4 @@
-/* Capy 中文界面补丁 v1.9(2026-12-25 并入离线直改轮的 53 条界面文案)— 运行时翻译层（不改动业务代码，可随时关闭） */
+/* Capy 中文界面补丁 v1.10(2026-12-25 补导入页文案 + Sessions in 规则)— 运行时翻译层（不改动业务代码，可随时关闭） */
 (function () {
   'use strict';
   var STORAGE_KEY = 'capy:zh:enabled';
@@ -8373,9 +8373,19 @@
   "Earlier defaults in the chain that could not run when the message was admitted, in chain order.": "消息放行时链条中未能运行的更早默认项，按链条顺序。",
   "Edit message": "编辑消息",
 
+  "Bring sessions from other coding agents into Capy": "把其他编程代理的会话导入 Capy",
+  "Session access on this PC": "本机上的会话访问权限",
+  "What Capy reads and sends to find sessions": "Capy 查找会话时读取和发送的内容",
+  "Finds Claude Code and Codex sessions on this PC": "在本机上查找 Claude Code 与 Codex 会话",
+  "Sends IDs, dates, repos, and folders to suggest projects, but no titles or messages": "只发送 ID、日期、仓库和文件夹用于建议项目，不含标题或消息",
+  "Uploads only the sessions you pick": "只上传你选中的会话",
+  "With their messages, for Capy to store and a model provider to summarize": "连同其消息一起，由 Capy 存储并由模型供应商做摘要",
+  "Not allowed": "未授权",
+
   };
 
   var RULES = [
+    [/^Sessions in (.+)$/, '会话位于 $1'],
     [/^Everyone at (.+)'s workspace$/, '「$1」工作区的所有人'],
     [/^Everyone at (.+)$/, '$1 的所有人'],
     [/^Everyone in (.+)$/, '$1 内的所有人'],
