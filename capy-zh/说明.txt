@@ -1,0 +1,22 @@
+Capy 桌面端中文界面补丁 v1.12（2026-12-26）
+================================================
+
+位置：C:\Users\DT\AppData\Local\Programs\Capy\resources\renderer\capy-zh\capy-zh.js
+加载点：resources\renderer\_shell.html 末尾 <script src="/capy-zh/capy-zh.js"></script>
+
+v1.12 相对 v1.11 的变化：
+- 词典 8374 -> 8546 条（新增 173 条：组织页/成员页/模型错误卡/探索页/快捷键 aria-label
+  等 0.14.0 新界面文案，含 PR 快捷键、筛选 aria-label 动态模板等）
+- 规则 124 -> 135 条：新增捕获组翻译规则（Edit shortcut for X / Actions for X /
+  Change X filter operator, currently Y / Remove X filter），动态 aria-label 也能翻
+- 修复空值词条 for -> 用于
+- 引擎 translateText 支持规则第三元素 true 表示捕获组翻译
+
+用法：
+- 关闭汉化：浏览器控制台执行 localStorage.setItem('capy:zh:enabled','0') 后刷新
+- 重新启用：localStorage.setItem('capy:zh:enabled','1')
+- 重打补丁：运行同目录 重新汉化.cmd（会先把当前版本备份到本目录）
+
+备份：v1.11 原版（2026-12-25）见 D:\Backup\capy-zh-汉化补丁-20261225\capy-zh.js
+      SHA256 660D9DC81C176F21FB5D5D94B7AD7719A0BA08AE3DE3CF50DE3691EC7BC1AA95
+本文件生成时间：2026-12-26 13:38
