@@ -51,7 +51,15 @@ function readManifest() {
 }
 
 function writeManifest(m) {
-  fs.writeFileSync(manifestPath, JSON.stringify(m, null, 2));
+  // 原子写：先落临时文件再改名，避免写到一半断电留下半截清单。
+  const tmp = manifestPath + '.tmp-' + process.pid;
+  fs.writeFileSync(tmp, JSON.stringify(m, null, 2));
+  try {
+    fs.renameSync(tmp, manifestPath);
+  } catch (e) {
+    try { fs.rmSync(tmp, { force: true }); } catch (e2) { /* 忽略 */ }
+    throw e;
+  }
 }
 
 function cleanup() {
@@ -67,6 +75,9 @@ function cleanup() {
     for (const name of fs.readdirSync(stateDir)) {
       if (name.startsWith('tmp-') || name.startsWith('verify-')) {
         fs.rmSync(path.join(stateDir, name), { recursive: true, force: true });
+      } else if (name.startsWith('manifest.json.tmp-')) {
+        // 上次写清单中断留下的临时文件（正常改名后不会存在）
+        fs.rmSync(path.join(stateDir, name), { force: true });
       }
     }
   } catch (e) {
@@ -206,23 +217,18 @@ try {
   }
 
   // 动态标签：模板字符串里的变量名会随版本混淆变化，用结构匹配而不是写死变量名。
+  // 每条规则都用分组捕获 ${…} 原始表达式，to 里的 $1 由替换函数原样拼回译文。
   const dynamic = [
-    { re: /label:\s*`Grant \$\{[^`]*\}(?:\\u2026|…)`/, to: 'label: `授予 ${$1}…`', group: 0, keep: /(\$\{[^`]*\})/ },
+    { re: /label:\s*`Grant (\$\{[^`]*\})(?:\\u2026|…)`/, to: 'label: `授予 $1…`' },
     { re: /label:\s*`Quit \$\{([^`]*)\}`/, to: 'label: `退出 ${$1}`' },
     { re: /label:\s*`Tab \$\{([^`]*)\}`/, to: 'label: `标签页 ${$1}`' },
   ];
   for (const d of dynamic) {
-    const m = s.match(d.re);
-    if (!m) {
-      miss.push(m === null ? d.re.source : '');
+    if (!d.re.test(s)) {
+      miss.push(d.re.source);
       continue;
     }
-    let out = d.to;
-    if (d.keep) {
-      const inner = m[0].match(d.keep);
-      out = 'label: `授予 ' + (inner ? inner[1] : '') + '…`';
-    }
-    s = s.replace(d.re, out);
+    s = s.replace(d.re, (whole, expr) => d.to.replace('$1', () => expr));
     patched++;
   }
 

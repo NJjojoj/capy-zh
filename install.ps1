@@ -63,7 +63,29 @@ function Write-Manifest($file, $manifest) {
   $dir = Split-Path $file -Parent
   if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
   $json = $manifest | ConvertTo-Json -Depth 10
-  [System.IO.File]::WriteAllText($file, $json, (New-Object System.Text.UTF8Encoding($false)))
+  # 原子写：先写同目录临时文件再改名替换，避免写到一半留下半截清单。
+  Get-ChildItem -LiteralPath $dir -Filter 'manifest.json.tmp-*' -Force -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+  $tmp = Join-Path $dir ('manifest.json.tmp-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+  [System.IO.File]::WriteAllText($tmp, $json, (New-Object System.Text.UTF8Encoding($false)))
+  try {
+    Move-Item -LiteralPath $tmp -Destination $file -Force
+  } catch {
+    if (Test-Path $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    throw
+  }
+}
+
+function Test-CapyRunning($resourcesDir) {
+  # 只认目标安装目录下的 Capy 进程：占用待替换文件的正是它们；其他安装副本不算。
+  $dir = Split-Path $resourcesDir -Parent
+  $prefix = $dir.TrimEnd('\') + '\'
+  foreach ($p in (Get-Process -Name 'Capy' -ErrorAction SilentlyContinue)) {
+    try {
+      $path = $p.Path
+      if ($path -and $path.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    } catch {}
+  }
+  return $false
 }
 
 function Add-ManifestEntry($manifest, $kind, $rel, $entry) {
@@ -112,6 +134,10 @@ if (-not (Test-Path $src)) {
 
 $installDir = Split-Path (Split-Path $renderer -Parent) -Parent
 $res = Split-Path $renderer -Parent
+if (Test-CapyRunning $res) {
+  Write-Host '检测到 Capy 正在运行：请完全退出 Capy（含托盘图标）后重新运行本脚本，本次未做任何改动。' -ForegroundColor Yellow
+  exit 1
+}
 $stateDir = Join-Path $res 'capy-zh'
 if (-not (Test-Path $stateDir)) { New-Item -ItemType Directory -Force -Path $stateDir | Out-Null }
 $manifestPath = Join-Path $stateDir 'manifest.json'
