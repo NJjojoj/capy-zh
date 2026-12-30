@@ -4595,17 +4595,17 @@
     "AB button (blood type)": "AB型血",
     "B button (blood type)": "B型血",
     "CL button": "CL按钮",
-    "COOL button": "cool按钮",
+    "COOL button": "COOL 按钮",
     "FREE button": "免费按钮",
     "information": "信息",
     "ID button": "ID按钮",
     "circled M": "圆圈包围的M",
-    "NEW button": "new按钮",
+    "NEW button": "NEW 按钮",
     "NG button": "NG按钮",
     "O button (blood type)": "O 型血",
     "OK button": "OK按钮",
     "P button": "停车按钮",
-    "SOS button": "SOS按钮",
+    "SOS button": "SOS 按钮",
     "UP! button": "up按钮",
     "VS button": "VS按钮",
     "Japanese \\u201Chere\\u201D button": "日文的“这里”按钮",
@@ -8389,7 +8389,7 @@
     "are": "是",
     "Themes": "主题",
     "Often added with Cloudflare": "常与 Cloudflare 搭配添加",
-    "管理 Workers, zones, and edge configuration": "管理 Workers、zones 和边缘配置",
+    "Manage Workers, zones, and edge configuration": "管理 Workers、zones 和边缘配置",
     "Find and update pages, databases, and team knowledge": "查找并更新页面、数据库和团队知识库",
     "Investigate errors, traces, and affected releases": "排查错误、追踪和受影响的发布",
     "Search, scrape, crawl, and interact with the live web": "搜索、抓取、爬取并与实时网页交互",
@@ -8476,7 +8476,7 @@
     "Todo": "待办",
     "Canceled": "已取消",
     "No labels yet": "还没有标签",
-    "添加 one here, or create one from an issue's label picker": "在此处添加一个，或从问题的标签选择器创建",
+    "Add one here, or create one from an issue's label picker": "在此处添加一个，或从问题的标签选择器创建",
     "Docks need a paid plan": "停靠区需要付费套餐",
     "Connect your own Docker hosts, then members run threads on them": "连接你自己的 Docker 主机，然后成员在上面运行会话",
     "Free runs locally with your subscriptions and keys, includes 100 review credits a month": "免费版用你的订阅和密钥在本地运行，每月包含 100 次审核额度",
@@ -8491,7 +8491,7 @@
     "Payment": "付款",
     "Email a receipt to duantao901103@outlook.com after each payment": "每次付款后将收据发送到 duantao901103@outlook.com",
     "Email payment receipts": "发送付款收据",
-    "管理 billing": "管理 billing",
+    "Manage billing": "管理账单",
     "Resets Jan 25": "1 月 25 日重置",
     "Paid from your Capy credits": "从你的 Capy 额度支付",
     "Every source": "所有来源",
@@ -8513,12 +8513,12 @@
     "Who changed what in this organization": "本组织中谁改动了什么",
     "Audit events": "审计事件",
     "Where Capy reviews pull requests": "Capy 在哪里审核 PR",
-    "你的 PR": "你的 PR",
+    "Your pull requests": "你的 PR",
     "A personal switch; the organization's filters still apply": "个人开关；组织的筛选仍会生效",
     "Choose the review tier for each pull request; higher tiers cost more per round": "为每个 PR 选择审核层级；更高层级每轮成本更高",
     "Pull requests that match a rule are not reviewed": "匹配规则的 PR 不会被审核",
     "Files matching these patterns are not reviewed; a pull request that only touches them is skipped": "匹配这些模式的文件不会被审核；只涉及它们的 PR 会被跳过",
-    "Capy 每次审核遵循的规则和文件": "Capy 每次审核遵循的规则和文件",
+    "Rules and files Capy follows on every review": "Capy 每次审核遵循的规则和文件",
     "Generated PR guide": "生成 PR 指南",
     "in Security": "在安全设置中",
     "Copy organization ID": "复制组织 ID",
@@ -8528,7 +8528,7 @@
     "Copy JWKS URL": "复制 JWKS URL",
     "Model: GLM-5.3-Flash Low": "模型：GLM-5.3-Flash 低",
     "Machine, Duan, current checkout": "机器：Duan，当前检出",
-    "Copy master": "复制 master",
+    "Copy master": "复制主分支",
     "Reorder Needs you": "调整「需要你」顺序",
     "Needs you actions": "「需要你」操作",
     "Reorder In review": "调整「审核中」顺序",
@@ -8551,6 +8551,69 @@
     "Pick background color": "选择背景色",
     "Pick foreground color": "选择前景色",
     "Upload dashboard background": "上传仪表盘背景",
+    "Copy address": "复制地址",
+    "Copy link to latest": "复制最新版本链接",
+    "Delete column": "删除列",
+    "Delete draft": "删除草稿",
+    "Delete label": "删除标签",
+    "Delete permanently": "永久删除",
+    "Delete row": "删除行",
+    "Delete table": "删除表格",
+    "Delete view": "删除视图",
+    "Discard recording": "放弃录制",
+    "Edit label": "编辑标签",
+    "Expand down": "向下展开",
+    "Expand up": "向上展开",
+    "Frame copied": "已复制画面",
+    "Hide edits": "隐藏编辑",
+    "Hide stored secret": "隐藏已保存的机密",
+    "Hide tracked changes": "隐藏修订",
+    "Hide value": "隐藏值",
+    "Image copied": "已复制图片",
+    "Keep running": "保持运行",
+    "Manage billing": "管理账单",
+    "Mute track": "静音轨道",
+    "New label": "新建标签",
+    "New state": "新建状态",
+    "Older version": "旧版本",
+    "Open audio": "打开音频",
+    "Open dashboard": "打开控制台",
+    "Open file in GitHub": "在 GitHub 中打开文件",
+    "Open in default app": "在默认应用中打开",
+    "Open shell": "打开 Shell",
+    "Open table": "打开表格",
+    "Open the audio tracks": "打开音频轨道",
+    "Open thread panel": "打开会话面板",
+    "Open visual": "打开可视化视图",
+    "Remove from folder": "从文件夹中移除",
+    "Rename and recolor": "重命名并更改颜色",
+    "Rename passkey": "重命名通行密钥",
+    "Replace key": "替换密钥",
+    "Replace value": "替换值",
+    "Restore this version": "恢复此版本",
+    "Restore version": "恢复版本",
+    "Search people": "搜索成员",
+    "Set default model": "设置默认模型",
+    "Show comment": "显示评论",
+    "Show empty sections": "显示空分组",
+    "Show fewer": "收起",
+    "Show hidden rows and columns": "显示隐藏的行和列",
+    "Show in File Explorer": "在文件资源管理器中显示",
+    "Show in sidebar": "在侧边栏中显示",
+    "Show keyboard": "显示键盘",
+    "Show outline": "显示大纲",
+    "Show stats": "显示统计信息",
+    "Show thumbnails": "显示缩略图",
+    "Show tracked changes": "显示修订",
+    "Stop sharing": "停止分享",
+    "Unmute track": "取消静音轨道",
+    "Auto reload": "自动充值",
+    "Billed annually": "按年收费",
+    "Checks passed": "检查通过",
+    "Clear filter": "清除筛选",
+    "Command menu filters": "命令菜单筛选",
+    "Could not link": "无法关联",
+    "Could not save": "无法保存",
   };
 
   var RULES = [
@@ -8693,7 +8756,7 @@
 
   var SKIP_SELECTOR = [
     'code', 'pre', 'textarea', 'input', 'kbd', 'samp', 'var', 'svg', 'math', 'canvas',
-    '[contenteditable="true"]', '[contenteditable=""]', '[data-capy-zh-skip]',
+    '[contenteditable]', '[data-capy-zh-skip]',
     '[data-slot="bubble-body"]', '[data-slot="markdown-editor"]', '[data-slot="user-message"]', '[data-slot="captain-message"]',
     '[data-slot="preview-card-content"]',
     '.xterm', '.cm-editor', '.monaco-editor', '.font-mono'
@@ -8703,7 +8766,7 @@
 
   function translateText(s) {
     var t = s.trim();
-    if (!t) return null;
+    if (!t || t.length > 400) return null;
     if (Object.prototype.hasOwnProperty.call(DICT, t)) return DICT[t];
     for (var i = 0; i < RULES.length; i++) {
       var R = RULES[i];
@@ -8722,6 +8785,13 @@
     return null;
   }
 
+  function isProtected(el) {
+    for (var n = el; n; n = n.parentElement) {
+      if (n.nodeType === 1 && n.matches && n.matches(SKIP_SELECTOR)) return true;
+    }
+    return false;
+  }
+
   function translateTextNode(node) {
     var v = node.nodeValue;
     if (!v) return;
@@ -8736,6 +8806,7 @@
 
   function translateAttrs(el) {
     if (!el || el.nodeType !== 1 || !el.getAttribute) return;
+    if (isProtected(el)) return;
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i];
       var v = el.getAttribute(a);
@@ -8749,22 +8820,18 @@
 
   function walk(root) {
     if (!root) return;
-    if (root.nodeType === 3) { translateTextNode(root); return; }
-    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
-    if (root.nodeType === 1) {
-      if (root.matches && root.matches(SKIP_SELECTOR)) {
-        translateAttrs(root);
-        return;
-      }
-      translateAttrs(root);
+    if (root.nodeType === 3) {
+      if (root.parentElement && isProtected(root.parentElement)) return;
+      translateTextNode(root);
+      return;
     }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) translateAttrs(root);
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
       acceptNode: function (n) {
         if (n.nodeType === 1) {
-          if (n.matches && n.matches(SKIP_SELECTOR)) {
-            translateAttrs(n);
-            return NodeFilter.FILTER_REJECT;
-          }
+          if (n.matches && n.matches(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
           translateAttrs(n);
           return NodeFilter.FILTER_SKIP;
         }
@@ -8775,41 +8842,53 @@
     while ((n = walker.nextNode())) translateTextNode(n);
   }
 
+  function translateNode(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      if (node.parentElement && isProtected(node.parentElement)) return;
+      translateTextNode(node);
+      return;
+    }
+    if (node.nodeType !== 1 && node.nodeType !== 9 && node.nodeType !== 11) return;
+    walk(node);
+  }
+
   var mo = new MutationObserver(function (muts) {
     for (var i = 0; i < muts.length; i++) {
       var m = muts[i];
       if (m.type === 'characterData') {
         translateTextNode(m.target);
       } else if (m.type === 'childList') {
-        for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+        for (var j = 0; j < m.addedNodes.length; j++) translateNode(m.addedNodes[j]);
       } else if (m.type === 'attributes') {
         translateAttrs(m.target);
       }
     }
   });
 
-  var ZH_HAY_CACHE = {};
-  var ZH_HAY_PAIRS = null;
+  var ZH_HAY_CACHE = null;
+  var ZH_HAY_SIZE = 0;
+  var ZH_HAY_LOWER = null;
   function zhHaystack(text) {
     if (!text) return '';
     var key = String(text);
-    if (Object.prototype.hasOwnProperty.call(ZH_HAY_CACHE, key)) return ZH_HAY_CACHE[key];
-    if (!ZH_HAY_PAIRS) {
-      ZH_HAY_PAIRS = [];
+    if (!ZH_HAY_CACHE) {
+      ZH_HAY_CACHE = Object.create(null);
+      ZH_HAY_LOWER = Object.create(null);
       for (var k in DICT) {
         if (!Object.prototype.hasOwnProperty.call(DICT, k)) continue;
-        var v = DICT[k];
-        if (!v) continue;
-        ZH_HAY_PAIRS.push([k.toLowerCase(), v]);
+        var low = k.toLowerCase();
+        if (!ZH_HAY_LOWER[low]) ZH_HAY_LOWER[low] = DICT[k];
       }
     }
-    var lower = key.toLowerCase();
-    var out = [];
-    for (var i = 0; i < ZH_HAY_PAIRS.length; i++) {
-      if (lower.indexOf(ZH_HAY_PAIRS[i][0]) !== -1) out.push(ZH_HAY_PAIRS[i][1]);
-    }
-    var res = out.join(' ');
+    if (key in ZH_HAY_CACHE) return ZH_HAY_CACHE[key];
+    var t = key.trim();
+    var zh = Object.prototype.hasOwnProperty.call(DICT, t) ? DICT[t] : ZH_HAY_LOWER[t.toLowerCase()];
+    if (!zh) zh = translateText(t);
+    var res = zh && zh !== t ? key + ' ' + zh : key;
+    if (ZH_HAY_SIZE >= 4096) { ZH_HAY_CACHE = Object.create(null); ZH_HAY_SIZE = 0; }
     ZH_HAY_CACHE[key] = res;
+    ZH_HAY_SIZE++;
     return res;
   }
   window.__capyZhHaystack = zhHaystack;
