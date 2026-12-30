@@ -26,6 +26,19 @@ function Find-CapyResources {
   return $null
 }
 
+function Test-CapyRunning($resourcesDir) {
+  # 只认目标安装目录下的 Capy 进程：占用待还原文件的正是它们；其他安装副本不算。
+  $dir = Split-Path $resourcesDir -Parent
+  $prefix = $dir.TrimEnd('\') + '\'
+  foreach ($p in (Get-Process -Name 'Capy' -ErrorAction SilentlyContinue)) {
+    try {
+      $path = $p.Path
+      if ($path -and $path.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    } catch {}
+  }
+  return $false
+}
+
 function Get-Sha256($path) {
   $bytes = [System.IO.File]::ReadAllBytes($path)
   $hash = [System.Security.Cryptography.SHA256]::Create()
@@ -61,6 +74,10 @@ function Restore-Original($livePath, $origPath) {
 $res = Find-CapyResources
 if (-not $res) {
   Write-Host '找不到 Capy 客户端目录，未做任何改动。' -ForegroundColor Red
+  exit 1
+}
+if (Test-CapyRunning $res) {
+  Write-Host '检测到 Capy 正在运行：请完全退出 Capy（含托盘图标）后重新运行本脚本，本次未做任何改动。' -ForegroundColor Yellow
   exit 1
 }
 $stateDir = Join-Path $res 'capy-zh'
